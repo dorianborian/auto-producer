@@ -1,0 +1,267 @@
+{
+    "simulation": false,
+    "obs": {
+        "host": "localhost",
+        "port": 4455,
+        "password": "",
+        "simulate": false
+    },
+    "field": {
+        "length_cm": 121,
+        "width_cm": 60,
+        "goal_left": {
+            "x": -60,
+            "y": 0,
+            "width_cm": 29,
+            "depth_cm": 25
+        },
+        "goal_right": {
+            "x": 60,
+            "y": 0,
+            "width_cm": 29,
+            "depth_cm": 25
+        }
+    },
+    "esp32": {
+        "serial_port": "COM10",
+        "baud_rate": 115200,
+        "simulate": null
+    },
+    "vision": {
+        "aruco_dict": "DICT_4X4_50",
+        "simulate": null,
+        "brightness": 0,
+        "contrast": 1.0,
+        "ball": {
+            "track": true,
+            "detector": "hybrid",
+            "yolo_model": "yolo11m.pt",
+            "yolo_confidence": 0.3,
+            "yolo_imgsz": 640,
+            "yolo_device": "auto",
+            "yolo_half": true,
+            "hsv_lower": [
+                27,
+                0,
+                240
+            ],
+            "hsv_upper": [
+                113,
+                70,
+                255
+            ],
+            "min_area_px": 20,
+            "min_circularity": 0.65
+        },
+        "field_corners": [
+            {
+                "marker_id": 20,
+                "x": -60.96,
+                "y": -30.48
+            },
+            {
+                "marker_id": 21,
+                "x": 60.96,
+                "y": -30.48
+            },
+            {
+                "marker_id": 22,
+                "x": 60.96,
+                "y": 30.48
+            },
+            {
+                "marker_id": 23,
+                "x": -60.96,
+                "y": 30.48
+            }
+        ],
+        "corner_marker_cm": 6
+    },
+    "cameras": {
+        "topdown": {
+            "name": "Top-Down",
+            "scene": "Top Down Cam",
+            "type": "fixed",
+            "capture_index": 2,
+            "usb_instance_id": null
+        },
+        "cambot1": {
+            "name": "CamBot-1",
+            "scene": "CamBot-1",
+            "type": "ptz",
+            "capture_index": 3,
+            "position": {
+                "x": -50,
+                "y": 45
+            },
+            "height_cm": 45,
+            "pan_channel": 0,
+            "tilt_channel": 1,
+            "pan_center_us": 1500,
+            "tilt_center_us": 1500,
+            "pan_us_per_deg": -5.56,
+            "tilt_us_per_deg": 5.56,
+            "pan_gain": 1.0,
+            "tilt_gain": 1.0,
+            "pan_range": [
+                -90,
+                90
+            ],
+            "tilt_range": [
+                0,
+                180
+            ],
+            "zoom": {
+                "min": 1.0,
+                "max": 1.2
+            },
+            "usb_instance_id": null
+        },
+        "cambot2": {
+            "name": "CamBot-2",
+            "scene": "CamBot-2",
+            "type": "ptz",
+            "capture_index": 0,
+            "position": {
+                "x": 50,
+                "y": 45
+            },
+            "height_cm": 45,
+            "pan_channel": 2,
+            "tilt_channel": 3,
+            "pan_center_us": 1500,
+            "tilt_center_us": 1500,
+            "pan_us_per_deg": -5.56,
+            "tilt_us_per_deg": 5.56,
+            "pan_gain": 1.0,
+            "tilt_gain": 1.0,
+            "pan_range": [
+                -90,
+                90
+            ],
+            "tilt_range": [
+                0,
+                180
+            ],
+            "zoom": {
+                "min": 1.0,
+                "max": 1.2
+            },
+            "usb_instance_id": null
+        }
+    },
+    "objects": {
+        "ball_diameter_cm": 10,
+        "robot_size_cm": 16
+    },
+    "ptz": {
+        "tracking_gain": 30.0,
+        "max_speed_dps": 1600.0,
+        "max_accel_dps2": 8000.0,
+        "zoom_smoothing": 0.12,
+        "visual_gain_deg": 4.0,
+        "visual_max_step_deg": 4.0,
+        "search_home_after_s": 2.0,
+        "tracking_enabled": false
+    },
+    "robots": [
+        {
+            "marker_id": 1,
+            "name": "Orange 1",
+            "team": "orange",
+            "color": "#f57c00"
+        },
+        {
+            "marker_id": 2,
+            "name": "Orange 2",
+            "team": "orange",
+            "color": "#ffb74d"
+        },
+        {
+            "marker_id": 3,
+            "name": "Blue 1",
+            "team": "blue",
+            "color": "#1e88e5"
+        },
+        {
+            "marker_id": 4,
+            "name": "Blue 2",
+            "team": "blue",
+            "color": "#42a5f5"
+        },
+        {
+            "marker_id": 5,
+            "name": "Red 1",
+            "team": "red",
+            "color": "#e53935"
+        },
+        {
+            "marker_id": 6,
+            "name": "Red 2",
+            "team": "red",
+            "color": "#ef5350"
+        },
+        {
+            "marker_id": 7,
+            "name": "Green 1",
+            "team": "green",
+            "color": "#43a047"
+        },
+        {
+            "marker_id": 8,
+            "name": "Green 2",
+            "team": "green",
+            "color": "#81c784"
+        }
+    ],
+    "match": {
+        "teams": [
+            "orange",
+            "blue"
+        ],
+        "win_target": 0
+    },
+    "teams": {
+        "orange": {
+            "display": "Orange",
+            "abbr": "ORA",
+            "color": "#f57c00"
+        },
+        "blue": {
+            "display": "Blue",
+            "abbr": "BLU",
+            "color": "#1e88e5"
+        },
+        "red": {
+            "display": "Red",
+            "abbr": "RED",
+            "color": "#e53935"
+        },
+        "green": {
+            "display": "Green",
+            "abbr": "GRN",
+            "color": "#43a047"
+        }
+    },
+    "overlay": {
+        "enabled": true,
+        "host": "127.0.0.1",
+        "port": 8899,
+        "program_width": 1280,
+        "program_height": 720,
+        "program_fps": 25,
+        "program_quality": 80
+    },
+    "director": {
+        "enabled": true,
+        "min_dwell_s": 1.5,
+        "max_shot_s": 5.0,
+        "goal_celebration_s": 2.5,
+        "idle_timeout_s": 8.0,
+        "center_deadband_cm": 15,
+        "ball_near_goal_cm": 30,
+        "kick_speed_cmps": 60,
+        "countdown_s": 3
+    },
+    "conditions": []
+}

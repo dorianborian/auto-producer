@@ -1,0 +1,14 @@
+obsws-python
+opencv-contrib-python
+pyserial
+customtkinter
+numpy
+pillow
+# YOLO ball detection (modules/ball_detect.py). Pulls in PyTorch -- a large
+# download (100s of MB+). Everything still runs without it: ball detection
+# just falls back to the HSV detector automatically.
+ultralytics
+# For GPU (CUDA) inference -- pip's default torch is CPU-only. Install the
+# CUDA build instead (needed for the heavier yolo11m model to run in real time):
+#   pip uninstall -y torch torchvision
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
