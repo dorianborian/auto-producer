@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Auto Producer Program</title>
+<link rel="stylesheet" href="scoreboard.css">
+<link rel="stylesheet" href="program.css">
+</head>
+<body class="program">
+  <!-- Active-camera PROGRAM feed, composited by Auto Producer and streamed
+       back as MJPEG. Everything below sits on top of it, so this one page is
+       the entire broadcast output -- point OBS at it (or open it fullscreen)
+       instead of managing a scene per camera. -->
+  <div class="program-stage">
+    <img class="program-feed" id="programFeed" src="/program.mjpg" alt="">
+    <div class="program-nosignal" id="programNoSignal">Waiting for program feed…</div>
+
+    <!-- confetti sits above the feed, below the graphics -->
+    <canvas id="confetti"></canvas>
+
+    <!-- scoreboard bar (shared markup with scoreboard.html) -->
+    <div class="scorebar" id="scorebar">
+      <div class="format-chip off" id="formatChip">First to 3</div>
+      <div class="bar-main">
+        <div class="side side-left" id="teamLeft">
+          <div class="pips" id="leftPips"></div>
+          <div class="tinfo">
+            <span class="tname" id="leftName">Left</span>
+            <span class="tabbr" id="leftAbbr">---</span>
+          </div>
+          <span class="tscore" id="leftScore">0</span>
+        </div>
+        <div class="center">
+          <img class="logo" src="/assets/logo.png" alt="">
+          <div class="clock" id="clock">00:00</div>
+        </div>
+        <div class="side side-right" id="teamRight">
+          <div class="pips" id="rightPips"></div>
+          <div class="tinfo">
+            <span class="tname" id="rightName">Right</span>
+            <span class="tabbr" id="rightAbbr">---</span>
+          </div>
+          <span class="tscore" id="rightScore">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- game countdown -->
+    <div class="countdown" id="countdown">
+      <div class="cd-ring">
+        <svg viewBox="0 0 200 200">
+          <circle class="cd-track" cx="100" cy="100" r="92"></circle>
+          <circle class="cd-prog"  cx="100" cy="100" r="92"></circle>
+        </svg>
+        <div class="cd-number">3</div>
+      </div>
+      <div class="cd-label">Get Ready</div>
+    </div>
+
+    <!-- winner takeover -->
+    <div class="winner" id="winner">
+      <div class="trophy">🏆</div>
+      <div class="win-team">TEAM</div>
+      <div class="win-sub">Wins the Game</div>
+      <div class="win-score">0 – 0</div>
+    </div>
+
+    <!-- occasional sponsor card -->
+    <div class="sponsor" id="sponsor">
+      <div class="sp-kicker">Brought to you by</div>
+      <img src="" alt="">
+    </div>
+  </div>
+
+  <script>
+    // Fall back to a placeholder if the MJPEG stream isn't up yet, and retry.
+    (() => {
+      const img = document.getElementById("programFeed");
+      const note = document.getElementById("programNoSignal");
+      img.addEventListener("load", () => { note.style.display = "none"; });
+      img.addEventListener("error", () => {
+        note.style.display = "block";
+        setTimeout(() => { img.src = "/program.mjpg?" + Date.now(); }, 1500);
+      });
+    })();
+  </script>
+  <script src="scoreboard.js"></script>
+  <script src="program.js"></script>
+</body>
+</html>

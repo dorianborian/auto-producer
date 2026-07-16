@@ -1,0 +1,36 @@
+/* Full PROGRAM element: the active-camera MJPEG feed as a full-frame
+   background with the scoreboard + effects (styled by scoreboard.css)
+   composited on top. Loaded after scoreboard.css so it can override the
+   transparent-body defaults that page assumes. */
+
+html, body.program {
+  background: #000;          /* letterbox bars if the feed AR != viewport AR */
+}
+
+.program-stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.program-feed {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;       /* show the whole camera frame, no cropping */
+  background: #000;
+  display: block;
+}
+
+.program-nosignal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: #9aa0a6;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: clamp(16px, 2.4vh, 28px);
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Auto Producer Scoreboard</title>
+<link rel="stylesheet" href="scoreboard.css">
+</head>
+<body>
+  <!-- Transparent scoreboard bar only (shared markup with program.html), for
+       layering over a separately-captured feed. The richer effects layers
+       (confetti, countdown, winner, sponsors) live on program.html. -->
+  <div class="scorebar" id="scorebar">
+    <div class="format-chip off" id="formatChip">First to 3</div>
+    <div class="bar-main">
+      <div class="side side-left" id="teamLeft">
+        <div class="pips" id="leftPips"></div>
+        <div class="tinfo">
+          <span class="tname" id="leftName">Left</span>
+          <span class="tabbr" id="leftAbbr">---</span>
+        </div>
+        <span class="tscore" id="leftScore">0</span>
+      </div>
+      <div class="center">
+        <img class="logo" src="/assets/logo.png" alt="">
+        <div class="clock" id="clock">00:00</div>
+      </div>
+      <div class="side side-right" id="teamRight">
+        <div class="pips" id="rightPips"></div>
+        <div class="tinfo">
+          <span class="tname" id="rightName">Right</span>
+          <span class="tabbr" id="rightAbbr">---</span>
+        </div>
+        <span class="tscore" id="rightScore">0</span>
+      </div>
+    </div>
+  </div>
+  <script src="scoreboard.js"></script>
+</body>
+</html>
