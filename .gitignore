@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+
+# Model weights (re-downloadable from Ultralytics)
+*.pt
