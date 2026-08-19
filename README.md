@@ -1,6 +1,8 @@
-# Auto Producer
+<img width="80%" height="auto" alt="autoproducer-github-banner" src="https://github.com/user-attachments/assets/314e3815-6284-4e20-b68c-b04c10f3b0e9" />
 
-Autonomous live-production toolset for OBS. It ingests camera inputs, *understands*
+---
+
+Autonomous live-production toolset for OBS. (also works isolated from OBS) It ingests camera inputs, *understands*
 what's happening on a mini-soccer field, and directs the broadcast — switching
 cameras, physically panning/tilting two robot-tracking cameras, zooming into the
 action, and firing effects/sounds — with no human operator.
